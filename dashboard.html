@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <!-- create a dashboard which include deading welcome user, logout , table add employ details -> empploy id,employ name , em address, em dessignation, emp experions employ salary. and search option to search existing employee -->
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+
+    <div class="container mt-5">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 id="welcomeMessage">Welcome, User!</h1>
+        <button id="logoutButton" class="btn btn-danger">Logout</button>
+      </div>
+
+      <div class="card mb-4">
+        <div class="card-header">
+          <h3>Add Employee</h3>
+        </div>
+        <div class="card-body">
+          <form id="employeeForm">
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label for="empId" class="form-label">Employee ID</label>
+                <input type="text" class="form-control" id="empId" required />
+              </div>
+              <div class="col-md-6">
+                <label for="empName" class="form-label">Employee Name</label>
+                <input type="text" class="form-control" id="empName" required />
+              </div>
+            </div>
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label for="empAddress" class="form-label">Address</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="empAddress"
+                  required
+                />
+              </div>
+              <div class="col-md-6">
+                <label for="empDesignation" class="form-label"
+                  >Designation</label
+                >
+                <input
+                  type="text"
+                  class="form-control"
+                  id="empDesignation"
+                  required
+                />
+              </div>
+            </div>
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label for="empExperience" class="form-label">Experience</label>
+                <input
+                  type="number"
+                  class="form-control"
+                  id="empExperience"
+                  required
+                />
+              </div>
+              <div class="col-md-6">
+                <label for="empSalary" class="form-label">Salary</label>
+                <input
+                  type="number"
+                  class="form-control"
+                  id="empSalary"
+                  required
+                />
+              </div>
+            </div>
+            <button type="button" class="btn btn-primary" id="btn-sub">
+              Add Employee
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>Employee List</h3>
+        </div>
+        <div class="card-body">
+          <div class="mb-3">
+            <input
+              type="text"
+              class="form-control"
+              id="employeeSearch"
+              placeholder="Search by Employee ID or Name"
+            />
+            <button class="btn btn-lg" id="search">Search</button>
+          </div>
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Address</th>
+                <th>Designation</th>
+                <th>Experience</th>
+                <th>Salary</th>
+              </tr>
+            </thead>
+            <tbody id="employeeTableBody">
+
+
+
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      document.querySelector("#btn-sub").onclick = () => {
+        let User = {
+          id: empId.value,
+          name: empName.value,
+          address: empAddress.value,
+          designation: empDesignation.value,
+          experience: empExperience.value,
+          salary: empSalary.value,
+        };
+
+        if (Object.values(User).some((value) => value === "")) {
+          alert("pls fill the form properly!!!");
+          return;
+        }
+
+        if (localStorage.getItem(User.id)) {
+          alert("the given user ID is already exist!!!");
+        } else {
+          localStorage.setItem(User.id, JSON.stringify(User));
+          document.querySelectorAll("input").forEach((element) => {
+            element.value = "";
+          });
+        }
+      };
+
+       document.querySelector("#search").onclick=()=>{
+        let empId=employeeSearch.value;
+        let tBody=document.querySelector("#employeeTableBody")
+
+        if (localStorage.getItem(empId)) {
+          let emp= JSON.parse(localStorage.getItem(empId))  ;
+          console.log(emp);
+       let row=  document.createElement("tr");
+         row.innerHTML=
+  `
+  <td>${emp.id}</td>
+      <td>${emp.name}</td>
+      <td>${emp.address}</td>
+      <td>${emp.designation}</td>
+      <td>${emp.experience}</td>
+      <td>${emp.salary}</td>
+      `
+  
+   tBody.prepend(row);
+ 
+          
+        }else{
+          alert("NO employee exist!!!")
+        }
+        
+       }
+        document.querySelector("#logoutButton").onclick=()=>{
+          localStorage.clear();
+          window.location.href="./index.html"
+        }
+
+    </script>
+  </body>
+</html>
